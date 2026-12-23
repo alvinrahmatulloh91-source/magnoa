@@ -49,7 +49,7 @@ was used to prove navigation/page-load/history/snapshot behavior. Broadway
 is a validation tool only — never a product target.
 
 QA automation hook (off by default, never set in production):
-`MAGNOA_VALIDATION_TABS=N` (1–10 extra tabs), `MAGNOA_VALIDATION_URL=...`,
+`MAGNOA_VALIDATION_TABS=N` (1–100 tabs), `MAGNOA_VALIDATION_URL=...`,
 `MAGNOA_VALIDATION_PRIVATE=1` (first tab ephemeral),
 `MAGNOA_VALIDATION_CYCLES=N` (rapid activate/reload loop),
 `MAGNOA_VALIDATION_RESUME_SECS=N` (resume a suspended tab after N s).

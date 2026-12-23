@@ -11,7 +11,7 @@ Prerequisites:
 Scenarios (own throwaway HTTP server + temp profiles, nothing of the
 user's real profile is touched):
   startup   5 runs, median of (log "magnoa starting" -> first page Finished)
-  tabs      RSS/PSS totals (main process + descendants) at 1 / 5 / 10 tabs
+  tabs      RSS/PSS totals (main process + descendants) at 1 / 5 / 10 / 20 tabs
   suspend   5 tabs with 30 s suspension timeout: PSS series until the
             suspension pass destroys idle webviews, then resume one tab
   cpu       idle CPU over 60 s (utime+stime deltas, % of one core)
@@ -283,7 +283,7 @@ if __name__ == "__main__":
     print(f"Magnoa validation benchmark — binary={BIN} testserver={BASE}")
     print(f"host: {os.uname().sysname} {os.uname().release} x86_64")
     scenario_startup()
-    for n in (1, 5, 10):
+    for n in (1, 5, 10, 20):
         scenario_tabs(n)
     scenario_suspend_and_cpu()
     server.shutdown()

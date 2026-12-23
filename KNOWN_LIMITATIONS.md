@@ -10,6 +10,15 @@ cap (1–10). Shell-only memory, fresh suspension/resume/close, CPU idle,
 and full per-process 20-tab evidence remain incomplete. See
 `docs/validation/RELEASE_CONFIDENCE_REPORT.md`.
 
+## v0.1.4 verification update
+
+The validation hook limit that prevented 20-tab execution was raised to
+100 and an updated v0.1.1 AppImage loaded 20 tabs in three benchmark runs.
+The 20-tab result is:
+PSS 723.3/732.1/730.2 MB (median 730.2 MB), RSS 3518.4/3528.3/3520.5 MB
+(median 3520.5 MB), 24 processes. This fixes 20-tab execution evidence,
+not all remaining desktop/compatibility QA.
+
 Honest inventory — each item states impact and where it is tracked.
 (Milestone snapshot: `docs/validation/UPDATED_KNOWN_LIMITATIONS.md`.)
 

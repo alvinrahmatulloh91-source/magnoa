@@ -204,7 +204,7 @@ fn run_validation_hook(app: &tauri::AppHandle, state: &AppState) {
         .ok()
         .and_then(|v| v.parse().ok())
         .unwrap_or(1)
-        .clamp(1, 10);
+        .clamp(1, 100);
     if want_tabs > 1 {
         let url = std::env::var("MAGNOA_VALIDATION_URL")
             .ok()
