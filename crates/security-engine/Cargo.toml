@@ -1,0 +1,12 @@
+[package]
+name = "security-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Magnoa security policy: permissions default-deny, download risk, malicious URL matching"
+
+[dependencies]
+serde.workspace = true
+url.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

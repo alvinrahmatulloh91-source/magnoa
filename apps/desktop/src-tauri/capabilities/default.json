@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Capabilities for the Magnoa browser shell window. Custom application commands (tab/nav/bookmark/...) are Rust-side allowlisted handlers; this capability only enables the core event/webview surface the shell needs.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

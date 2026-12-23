@@ -1,0 +1,42 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Magnoa",
+  "version": "0.1.1",
+  "identifier": "org.magnoa.browser",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Magnoa",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 760,
+        "minHeight": 480,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' http://ipc.localhost http://localhost:* ws://localhost:* https://*.duckduckgo.com"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["appimage"],
+    "shortDescription": "Magnoa — privacy-first desktop browser built with Rust",
+    "longDescription": "Magnoa is a general-purpose desktop browser built with Rust and Tauri/WebKitGTK, emphasizing privacy, security, performance, and everyday usability.",
+    "copyright": "Copyright 2026 the Magnoa contributors",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ]
+  }
+}

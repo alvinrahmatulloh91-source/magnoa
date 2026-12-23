@@ -1,0 +1,12 @@
+[package]
+name = "privacy-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Magnoa privacy policy: tracker filtering, HTTPS-first, third-party cookie control, per-site levels"
+
+[dependencies]
+serde.workspace = true
+url.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

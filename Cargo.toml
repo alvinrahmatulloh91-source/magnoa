@@ -1,0 +1,35 @@
+[workspace]
+resolver = "2"
+members = [
+    "apps/desktop/src-tauri",
+    "crates/browser-core",
+    "crates/privacy-engine",
+    "crates/security-engine",
+    "crates/storage-engine",
+    "crates/developer-tools",
+]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2021"
+license = "MPL-2.0"
+description = "Magnoa — privacy-first desktop browser built with Rust"
+homepage = "https://github.com/magnoa/magnoa"
+repository = "https://github.com/magnoa/magnoa"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+url = "2"
+tracing = "0.1"
+browser-core = { path = "crates/browser-core" }
+privacy-engine = { path = "crates/privacy-engine" }
+security-engine = { path = "crates/security-engine" }
+storage-engine = { path = "crates/storage-engine" }
+developer-tools = { path = "crates/developer-tools" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
