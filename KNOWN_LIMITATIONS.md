@@ -1,5 +1,16 @@
 # Known Limitations (v0.1.1)
 
+## v0.1.5 verification update
+
+The v0.1.4 20-tab hook/cap issue is resolved and shell-only/1/5/10/20
+benchmarks use a self-contained local HTTP fixture. Three runs loaded 20
+tabs. Automated 404/500 navigation remained alive and reached page-load
+Finished. Interactive KDE Wayland/X11 and most Compatibility Suite cases
+remain unavailable/blocked. The Rust execution count is 44 tests, not
+the historical assumed 42. v0.1.4 remote CI succeeded; v0.1.5 remote CI
+depends on the milestone commit and fresh run. Existing limitations below
+remain in force.
+
 ## v0.1.3 verification update
 
 Remote CI passed for two recorded commits, and AppImage smoke launch

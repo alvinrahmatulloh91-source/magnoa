@@ -2,11 +2,8 @@
 """Magnoa v0.1.1 reproducible benchmark suite (Linux/Wayland).
 
 Prerequisites:
-  - release binary built: cargo build --release -p magnoa
-    (note: a plain cargo build runs the shell from the Vite dev server;
-     for a standalone shell use `pnpm tauri build` — see BUILD.md)
-  - recommended: `pnpm --dir apps/desktop dev` running in the background
-    so the shell webview loads; tab measurements do not depend on it.
+  - standalone AppImage (preferred), or another standalone custom-protocol
+    build. Plain cargo release binaries are not standalone and are rejected.
 
 Scenarios (own throwaway HTTP server + temp profiles, nothing of the
 user's real profile is touched):
@@ -33,7 +30,10 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from queue import Queue, Empty
 
-BIN = sys.argv[1] if len(sys.argv) > 1 else "./target/release/magnoa"
+_DEFAULT_APPIMAGE = "./target/release/bundle/appimage/Magnoa_0.1.1_amd64.AppImage"
+BIN = sys.argv[1] if len(sys.argv) > 1 else (
+    _DEFAULT_APPIMAGE if os.path.isfile(_DEFAULT_APPIMAGE) else "./target/release/magnoa"
+)
 
 PAGE = b"<!doctype html><title>Bench Page</title><h1>Magnoa bench page</h1>"
 
@@ -43,6 +43,15 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        if self.path in ("/404", "/500"):
+            status = 404 if self.path == "/404" else 500
+            body = f"<title>{status}</title><h1>{status} benchmark response</h1>".encode()
+            self.send_response(status)
+            self.send_header("Content-Type", "text/html")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         self.send_response(200)
         self.send_header("Content-Type", "text/html")
         self.send_header("Content-Length", str(len(PAGE)))
@@ -159,9 +168,10 @@ class AppRun:
             pass
 
 
-def seed_profile(profile, settings):
+def seed_profile(profile, settings, extra_env=None):
     env = dict(os.environ)
     env["MAGNOA_PROFILE_DIR"] = profile
+    env.update(extra_env or {})
     p = subprocess.Popen([BIN], env=env, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL)
     time.sleep(4)
@@ -180,6 +190,18 @@ def seed_profile(profile, settings):
 def fresh_profile(tag):
     d = tempfile.mkdtemp(prefix=f"magnoa-bench-{tag}-")
     return d
+
+
+def scenario_shell_only():
+    profile = fresh_profile("shell")
+    seed_profile(profile, {"homepage": BASE}, {"MAGNOA_VALIDATION_SHELL_ONLY": "1"})
+    run = AppRun(profile, {"MAGNOA_VALIDATION_SHELL_ONLY": "1"})
+    time.sleep(5)
+    rss, pss, nproc = mem_snapshot(run.proc.pid)
+    print(f"SHELL_ONLY RSS={rss:.1f}MB PSS={pss:.1f}MB procs={nproc}")
+    run.stop()
+    shutil.rmtree(profile, ignore_errors=True)
+    return rss, pss
 
 
 def scenario_startup():
@@ -282,6 +304,7 @@ def scenario_suspend_and_cpu():
 if __name__ == "__main__":
     print(f"Magnoa validation benchmark — binary={BIN} testserver={BASE}")
     print(f"host: {os.uname().sysname} {os.uname().release} x86_64")
+    scenario_shell_only()
     scenario_startup()
     for n in (1, 5, 10, 20):
         scenario_tabs(n)

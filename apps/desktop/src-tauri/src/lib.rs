@@ -106,42 +106,47 @@ pub fn run() {
             // Initial tab(s): create the active restored tab, or a fresh
             // homepage tab. Other restored tabs stay suspended (no
             // webview) until activated.
+            let shell_only = std::env::var("MAGNOA_VALIDATION_SHELL_ONLY").as_deref() == Ok("1");
             let initial: Option<(String, String, bool)> = {
                 let manager = setup_state.manager.lock().map_err(|_| "lock poisoned")?;
                 manager
                     .active_tab()
                     .map(|t| (t.id.to_string(), t.url.clone(), t.private))
             };
-            match initial {
-                Some((tid, url, private)) => {
-                    if let Err(e) = webview::create_tab_webview(
-                        &handle,
-                        &setup_state,
-                        &tid,
-                        &url,
-                        private,
-                        true,
-                    ) {
-                        tracing::error!(error = %e, "failed to create restored tab webview");
+            if !shell_only {
+                match initial {
+                    Some((tid, url, private)) => {
+                        if let Err(e) = webview::create_tab_webview(
+                            &handle,
+                            &setup_state,
+                            &tid,
+                            &url,
+                            private,
+                            true,
+                        ) {
+                            tracing::error!(error = %e, "failed to create restored tab webview");
+                        }
                     }
-                }
-                None => {
-                    let homepage = setup_state.homepage();
-                    // QA hook (validation milestone): MAGNOA_VALIDATION_PRIVATE=1
-                    // makes the first tab ephemeral, for private-browsing audits.
-                    let validation_private =
-                        std::env::var("MAGNOA_VALIDATION_PRIVATE").as_deref() == Ok("1");
-                    if let Err(e) = webview::open_tab_internal(
-                        &handle,
-                        &setup_state,
-                        &homepage,
-                        validation_private,
-                    ) {
-                        tracing::error!(error = %e, "failed to create initial tab");
+                    None => {
+                        let homepage = setup_state.homepage();
+                        // QA hook (validation milestone): MAGNOA_VALIDATION_PRIVATE=1
+                        // makes the first tab ephemeral, for private-browsing audits.
+                        let validation_private =
+                            std::env::var("MAGNOA_VALIDATION_PRIVATE").as_deref() == Ok("1");
+                        if let Err(e) = webview::open_tab_internal(
+                            &handle,
+                            &setup_state,
+                            &homepage,
+                            validation_private,
+                        ) {
+                            tracing::error!(error = %e, "failed to create initial tab");
+                        }
                     }
                 }
             }
-            run_validation_hook(&handle, &setup_state);
+            if !shell_only {
+                run_validation_hook(&handle, &setup_state);
+            }
             webview::apply_layout(&setup_state);
             webview::emit_tabs(&handle, &setup_state);
 
@@ -200,6 +205,9 @@ pub fn run() {
 /// rapidly, and resume a suspended tab without synthetic GUI input,
 /// which Wayland does not allow). Never set these in production.
 fn run_validation_hook(app: &tauri::AppHandle, state: &AppState) {
+    if std::env::var("MAGNOA_VALIDATION_SHELL_ONLY").as_deref() == Ok("1") {
+        return;
+    }
     let want_tabs: usize = std::env::var("MAGNOA_VALIDATION_TABS")
         .ok()
         .and_then(|v| v.parse().ok())
