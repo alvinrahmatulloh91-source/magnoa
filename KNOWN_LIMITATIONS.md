@@ -1,5 +1,15 @@
 # Known Limitations (v0.1.1)
 
+## v0.1.3 verification update
+
+Remote CI passed for two recorded commits, and AppImage smoke launch
+passed on this host. Interactive KDE Wayland and native X11 QA remain
+blocked/incomplete, the 23-test compatibility suite was not fully
+executed, and the 20-tab benchmark is blocked by the validation hook
+cap (1–10). Shell-only memory, fresh suspension/resume/close, CPU idle,
+and full per-process 20-tab evidence remain incomplete. See
+`docs/validation/RELEASE_CONFIDENCE_REPORT.md`.
+
 Honest inventory — each item states impact and where it is tracked.
 (Milestone snapshot: `docs/validation/UPDATED_KNOWN_LIMITATIONS.md`.)
 

@@ -1,5 +1,27 @@
 # Known Limitations — updated in v0.1.1 (2026-12-23)
 
+## v0.1.3 verification update (2026-12-23)
+
+- Remote CI passed for two recorded commits, but release readiness is not
+  established from CI alone.
+- AppImage smoke launch is established on this host.
+- Interactive KDE Wayland QA is incomplete.
+- A genuine native KDE X11 session was not identified.
+- The 23-test compatibility suite is defined but not fully executed.
+- 20-tab benchmark is blocked by the existing validation-hook cap (1–10).
+- Shell-only memory cannot be isolated with normal startup, which creates
+  a tab.
+- Fresh suspension/resume/close, CPU idle, shell-only, and per-process
+  20-tab evidence remains incomplete.
+
+## Existing implementation limitations
+
+Retain the v0.1.1 inventory below, including unstable Tauri multiwebview,
+DMABUF/GBM environment failures, unsupported download pause/resume,
+unexposed subresource filtering, incomplete DevTools/network/certificate
+surfaces, synchronous permission flow, Linux-only support, unsigned builds,
+private browsing ≠ anonymity, partial i18n/a11y, and benchmark deviations.
+
 Snapshot for the Validation & Hardening milestone. The living copy is the
 repository-root `KNOWN_LIMITATIONS.md`, kept in sync with this file.
 

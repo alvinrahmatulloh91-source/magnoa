@@ -1,5 +1,25 @@
 # Updated Requirements Matrix — v0.1.1
 
+## v0.1.3 verification update (2026-12-23)
+
+| Area | Requirement | v0.1.3 status | Evidence |
+|---|---|---|---|
+| Repository/CI | Remote CI reproducible | Pass at two recorded commits | Remote CI final report |
+| FR-01/02 | Tabs/navigation | Partial; interactive fresh QA blocked | AppImage smoke/previous evidence |
+| FR-04 | Downloads | Partial | Existing limitations; fresh interactive blocked |
+| FR-06/07 | Tracker/private | Partial | Unit/prior evidence; fresh forensic blocked |
+| FR-09 | Permissions | Partial | UI prompt fresh QA blocked |
+| FR-20 | Signed updates | Design only | Signed update trust model |
+| NFR-01 | Startup | Partial measured | 3-run AppImage median 0.529609 s |
+| NFR-02 | Memory | Partial; 20 tab blocked | 1/5/10 3-run PSS/RSS; hook cap 10 |
+| NFR-03 | CPU idle | Blocked/not fresh | No completed v0.1.3 measurement |
+| NFR-10 | AppImage | Smoke pass/portability partial | Launch and dependency inventory |
+| Compatibility | 23 tests | 1 smoke pass, remainder not run/blocked | Execution results |
+| Desktop QA | KDE Wayland/X11 | Blocked interactive; smoke pass | Interactive QA results |
+
+The statuses above narrow v0.1.3 evidence only; they do not supersede
+the baseline matrix below.
+
 Snapshot of implementation status after the Validation & Hardening
 milestone. Evidence: `DESKTOP_VALIDATION_REPORT.md`,
 `SECURITY_HARDENING_REPORT.md`, `PRIVATE_BROWSING_AUDIT.md`,
