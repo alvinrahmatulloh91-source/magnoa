@@ -126,7 +126,7 @@ Initial recommendation:
 |---|---:|---|
 | vCPU | 4 | Do not exceed 50% of visible host CPUs; verify no host contention |
 | RAM | 6 GiB | Use 8 GiB only if host available memory remains adequate |
-| System disk | 40 GB sparse qcoc2 | 20 GB free is insufficient for uncontrolled fixed allocation; require approved storage cleanup/free space |
+| System disk | 40 GB sparse qcow2 | 20 GB free is insufficient for uncontrolled fixed allocation; require approved storage cleanup/free space |
 | Additional QA disk | 10-20 GB if needed | Test downloads/profile; not required for baseline |
 | Display | 1920x1080 initially | Fixed guest mode; one display |
 | Snapshot storage | External/allocated host capacity | Confirm space before snapshot chain |
