@@ -1,8 +1,26 @@
 # Remote CI Verification Report — v0.1.2
 
-**Status:** BLOCKED for remote evidence. This supplied checkout has no
-`.git` directory, no remote, and no GitHub/GitLab CLI. It cannot be pushed
-or associated with a remote run.
+**Status:** Remote CI evidence obtained after repository creation.
+
+## GitHub Actions run
+
+- Repository: https://github.com/alvinrahmatulloh91-source/magnoa
+- Run: https://github.com/alvinrahmatulloh91-source/magnoa/actions/runs/51332838413
+- Commit/branch: `5adf335ecd4b9151f41bced78a7e25f35f27cd91` / `main`
+- Run result: success
+- Started/completed: 2026-12-23T12:31:23Z / 2026-12-23T12:50:32Z
+
+| Remote job | Result |
+|---|---|
+| Rust (fmt, clippy, test) | Pass |
+| Dependency audit | Pass |
+| Frontend (typecheck + production build) | Pass |
+| Release build | Pass |
+| AppImage build (smoke) | Pass |
+
+The repository and remote evidence did not exist in the original supplied
+checkout; this run was created and pushed after initializing Git locally
+and authorizing GitHub.
 
 ## Local CI-equivalent evidence (2026-12-23)
 
@@ -25,8 +43,9 @@ with the installed pnpm); the workflow is corrected to `exec tauri`.
 
 ## Remote run status
 
-No remote run URL, run ID, branch SHA, or remote job logs are available.
-Accordingly, no remote CI success is claimed.
+The first remote run completed successfully across all configured jobs.
+This is evidence for the recorded commit and runner configuration; repeat
+it for later commits and do not infer future stability from one run.
 
 ## Reproducible procedure
 
