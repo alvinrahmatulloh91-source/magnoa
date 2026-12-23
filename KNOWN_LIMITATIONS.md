@@ -9,7 +9,7 @@ Finished. Interactive KDE Wayland/X11 and most Compatibility Suite cases
 remain unavailable/blocked. The Rust execution count is 44 tests, not
 the historical assumed 42. v0.1.4 remote CI succeeded; v0.1.5 remote CI
 depends on the milestone commit and fresh run. Existing limitations below
-remain in force.
+remain in force. v0.1.5 remote CI run 51366190687 passed.
 
 ## v0.1.3 verification update
 

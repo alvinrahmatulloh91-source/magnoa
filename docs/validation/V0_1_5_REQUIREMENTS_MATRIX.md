@@ -2,7 +2,7 @@
 
 | Area | Status | Evidence |
 |---|---|---|
-| Remote CI | v0.1.4 pass; v0.1.5 pending | GitHub run 51347625201 |
+| Remote CI | v0.1.4 and v0.1.5 pass | GitHub runs 51347625201 and 51366190687 |
 | Rust quality | Pass local | 44 tests, fmt, clippy |
 | AppImage | Pass smoke/build | Standalone build and local launch |
 | 20-tab benchmark | Pass execution | 20 tabs loaded three runs |

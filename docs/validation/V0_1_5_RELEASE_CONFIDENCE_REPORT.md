@@ -6,7 +6,8 @@ Architecture: Tauri 2 + Wry + WebKitGTK 4.1
 
 ## Executed
 
-- Repository/remote CI: v0.1.4 GitHub Actions run 51347625201 succeeded.
+- Repository/remote CI: v0.1.4 run 51347625201 and v0.1.5 run
+  51366190687 succeeded.
 - Rust 44 tests passed (17 + 5 + 8 + 7 + 7 unit tests; 44 total).
 - Cargo fmt, clippy `-D warnings`, cargo audit, frontend typecheck/build,
   release build, and AppImage build passed locally.
